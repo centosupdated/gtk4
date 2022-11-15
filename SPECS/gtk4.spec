@@ -17,7 +17,7 @@
 
 Name:           gtk4
 Version:        4.4.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GTK graphical user interface library
 
 License:        LGPLv2+
@@ -86,6 +86,8 @@ Recommends: dconf%{?_isa}
 
 # Removed in F34
 Obsoletes: gtk4-devel-docs < 4.1.2
+
+Patch00001: 0001-gtkimcontextwayland-Set-a-higher-IO-extension-priori.patch
 
 %description
 GTK is a multi-platform toolkit for creating graphical user
@@ -209,6 +211,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_mandir}/man1/gtk4-widget-factory.1*
 
 %changelog
+* Wed Jul 13 2022 Carlos Garnacho <cgarnach@redhat.com> - 4.4.1-2
+- Ensure Wayland gets the Wayland IM context
+  Resolves: #2087031
+
 * Mon Nov 01 2021 Kalev Lember <klember@redhat.com> - 4.4.1-1
 - Update to 4.4.1
 
